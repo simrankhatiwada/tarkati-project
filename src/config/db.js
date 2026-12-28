@@ -19,7 +19,7 @@ const connectDB = async () => {
         client.release(); // release the client back to the pool after use
 
     } catch (error) {
-        console.log("Database Connection Failed:", error);
+        console.log("Database Connection Failed:", error.message);
         process.exit(1);
     }
 };
