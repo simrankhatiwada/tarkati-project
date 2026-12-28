@@ -1,0 +1,7 @@
+const path = require("path"); // Import the path module to resolve file paths
+
+module.exports = {
+    config: path.resolve("src/database/config.js"), // specify the path to your database configuration file
+    "migrations-path": path.resolve("src/database/migrations"), // specify the path to your migrations folder
+    "seeders-path": path.resolve("src/database/seeders"), // specify the path to your seeders folder
+};
