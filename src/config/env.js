@@ -7,6 +7,7 @@ const DB_PASS = process.env.DB_PASS
 const DB_PORT = process.env.DB_PORT
 const DB_HOST = process.env.DB_HOST
 const PORT = process.env.PORT
+const JWT_SECRET = process.env.JWT_SECRET
 
 
 module.exports = {
@@ -15,5 +16,6 @@ module.exports = {
     DB_PASS,
     DB_PORT,
     DB_USER,
-    PORT
+    PORT,
+    JWT_SECRET
 }
