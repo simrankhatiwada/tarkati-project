@@ -1,5 +1,5 @@
-const { hashPassword } = require("../lib/bcrypt");
-const { createUser } = require("../models/userModel");
+const { hashPassword, comparePassword } = require("../lib/bcrypt");
+const { createUser, findUserByPhone } = require("../models/userModel");
 
 const register = async (req, res) => {
     const { name, phone_number, password, role } = req.body || {};
@@ -26,4 +26,43 @@ const register = async (req, res) => {
     }
     };
 
-module.exports = { register };
+
+const login = async (req, res) => {
+    const { phone_number, password } = req.body || {} // take 
+
+    if(!phone_number || !password) { // check if phone-number and password is there or not
+        return res.status(400).json({
+            message: "All the fields are required"
+        });
+    }
+
+    try {
+        const user = await findUserByPhone(String(phone_number));  // find, String(phone_number) will change forcefully the other datatype in string 
+
+        if(!user) {
+            return res.status(401).json({
+                message: "Invalid phone_number or password"
+            });
+        }
+
+        const isMatch = await comparePassword(password, user.password); // compare if the password is match or not
+        if(!isMatch) {
+            return res.status(401).json({
+                message: "Invalid phone number or password"
+            });  // for safity reason we give same message even if phone number is not or compare password give false 
+        }
+
+        res.json({ // reply
+            id: user.id,
+            name: user.name,
+            role: user.role
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({  // 500 -> Internal server error
+            message: "Server error "
+        })
+    }
+};
+
+module.exports = { register, login };

@@ -41,4 +41,9 @@ const createUser = async (name, phone_number, password, role) => {
     };
 };
 
-module.exports = { User, createUser };
+
+const findUserByPhone = async (phone_number) => {
+    return await User.findOne({ where: { phone_number }});
+};
+
+module.exports = { User, createUser, findUserByPhone };
