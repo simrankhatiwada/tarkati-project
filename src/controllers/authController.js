@@ -1,4 +1,5 @@
 const { hashPassword, comparePassword } = require("../lib/bcrypt");
+const { signToken } = require("../lib/jwt");
 const { createUser, findUserByPhone } = require("../models/userModel");
 
 const register = async (req, res) => {
@@ -52,11 +53,17 @@ const login = async (req, res) => {
             });  // for safity reason we give same message even if phone number is not or compare password give false 
         }
 
-        res.json({ // reply
+        const token  = signToken({
+            id: user.id,
+            role: user.role,
+        })
+
+        res.json({
+            token,
             id: user.id,
             name: user.name,
             role: user.role
-        })
+        });
     } catch (error) {
         console.log(error);
         res.status(500).json({  // 500 -> Internal server error
