@@ -18,7 +18,8 @@ const register = async (req, res) => {
         res.status(201).json(user);
     } catch (error) {
         if (error.name === "SequelizeUniqueConstraintError") {  // Check if the error is a SequelizeUniqueConstraintError, which indicates that the phone number is already registered in the database. If this error occurs, respond with a 409 status code and an error message indicating that the phone number is already registered.
-        return res.status(409).json({ message: "Phone number already registered" });
+        return res.status(409).json({ message: "Phone number already registered" });   
+        // 409 -> Conflict: The request could not be completed due to a conflict with the current state of the resource.
         }
         console.log(error);
         res.status(500).json({ message: "Server error" });
