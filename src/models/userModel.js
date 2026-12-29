@@ -27,7 +27,9 @@ const User = sequelize.define("User", {
 });
 
 const createUser = async (name, phone_number, password, role) => {
-    const user = await User.create({ 
+    const user = await User.create({  // it created a new user in the database with the 
+    // provided data and returns the created user object. The create method is an asynchronous operation, 
+    // so we use await to wait for it to complete before proceeding.
         name, phone_number, password, role 
     });
     return { 
