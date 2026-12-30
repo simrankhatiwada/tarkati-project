@@ -53,4 +53,13 @@ const findPendingUsers = async () => {
     }); //  this function will find and return all the users which have status pending
 };
 
-module.exports = { User, createUser, findUserByPhone, findPendingUsers };
+
+const updateUsersStatus = async (id, status) => {
+    const [count] = await User.update(
+        { status },  // new value
+        { where: { id, status: "pending"}}  // only this waiting user
+    );
+    return count;  // how many rows are updated, if 0 then no user is updated
+};
+
+module.exports = { User, createUser, findUserByPhone, findPendingUsers, updateUsersStatus };
