@@ -62,4 +62,15 @@ const updateUsersStatus = async (id, status) => {
     return count;  // how many rows are updated, if 0 then no user is updated
 };
 
-module.exports = { User, createUser, findUserByPhone, findPendingUsers, updateUsersStatus };
+
+const findUserById = async (id) => {
+    return await User.findByPk(id);  // find by primary key, which is id
+};
+
+module.exports = { User,
+    createUser,
+    findUserByPhone, 
+    findPendingUsers, 
+    updateUsersStatus,
+    findUserById
+};

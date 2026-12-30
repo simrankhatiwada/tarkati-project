@@ -1,6 +1,6 @@
 const router = require("express").Router();
 const { register, login } = require("../controllers/authController");
-const { protect, allowRole } = require("../middleware/authMiddleware");
+const { protect, allowRole, onlyApproved } = require("../middleware/authMiddleware");
 
 
 router.post("/register", register);
@@ -12,7 +12,7 @@ res.json(req.user);
 });
 
 
-router.get("/wholesaler-test", protect, allowRole("wholesaler"), (req, res) => {
+router.get("/wholesaler-test", protect, allowRole("wholesaler"), onlyApproved, (req, res) => {
     res.json({message: "Welcome, wholesaler"});
 });
 

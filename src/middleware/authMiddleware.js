@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken")
 const { JWT_SECRET } = require("../config/env");
+const { findUserById } = require("../models/userModel");
 
 const protect = (req, res, next) => {
     const header = req.headers.authorization;   // "Bearer eyJhb..."
@@ -33,8 +34,21 @@ const allowRole = (role) => {
         }
         next();
     }
-}
+};
+
+const onlyApproved = async (req, res, next) => {
+    try {
+        const user = await findUserById(req.user.id);  //look them up (with id)
+        if( !user || user.status !== "approved") {
+            return res.status(403).json({ message: "Your account is not approved yet" })
+        }
+        next();
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Server error"});
+    }
+};
 
 
 
-module.exports = { protect, allowRole };
+module.exports = { protect, allowRole, onlyApproved };
