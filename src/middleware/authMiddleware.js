@@ -24,5 +24,17 @@ const protect = (req, res, next) => {
 };
 
 
+const allowRole = (role) => {
+    return (req, res, next) => { // it hands you guard made for this role
+        if(req.user.role !== role) {   // it checks if the allow role is same as role enter by user
+            return res.status(403).json({
+                message: "You are not allowed to do this"
+            });
+        }
+        next();
+    }
+}
 
-module.exports = { protect };
+
+
+module.exports = { protect, allowRole };
