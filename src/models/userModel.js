@@ -46,4 +46,11 @@ const findUserByPhone = async (phone_number) => {
     return await User.findOne({ where: { phone_number }});
 };
 
-module.exports = { User, createUser, findUserByPhone };
+const findPendingUsers = async () => {
+    return await User.findAll({  // findAll finds many users
+        where: { status: "pending" },  
+        attributes: ["id", "name", "phone_number", "role", "status"], // it picks the collumns so password is never send
+    }); //  this function will find and return all the users which have status pending
+};
+
+module.exports = { User, createUser, findUserByPhone, findPendingUsers };

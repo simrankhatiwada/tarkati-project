@@ -12,4 +12,5 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", require("./routes/authRoutes"));
 
+app.use("/api/admin", require("./routes/adminRoutes"))
 module.exports = app;
