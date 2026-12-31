@@ -6,6 +6,8 @@ const User = sequelize.define("User", {
         type: DataTypes.STRING, 
         allowNull: false 
     },
+    store_name: DataTypes.STRING,
+    picture_of_person: DataTypes.TEXT,
     phone_number: { 
         type: DataTypes.STRING, 
         allowNull: false, 

@@ -28,7 +28,7 @@ const getProducts = async (req, res) => {
             include: {
                 model: User,
                 as: "wholesaler",
-                attributes: ["id", "name"],  // not the password, never the password
+                attributes: ["id", "name", "store_name", "picture_of_person"],  // not the password, never the password
             },
         });
         res.json(products);
