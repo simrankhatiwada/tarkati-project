@@ -1,6 +1,6 @@
 const { hashPassword, comparePassword } = require("../lib/bcrypt");
 const { signToken } = require("../lib/jwt");
-const { createUser, findUserByPhone } = require("../models/userModel");
+const { createUser, findUserByPhone, findUserById } = require("../models/userModel");
 
 const register = async (req, res) => {
     const { name, phone_number, password, role } = req.body || {};
@@ -72,4 +72,29 @@ const login = async (req, res) => {
     }
 };
 
-module.exports = { register, login };
+
+const UpdateProfile = async (req, res) => {
+    const { store_name, address } = req.body || {};
+    
+    if(!store_name && !address) {
+        return res.status(400).json({ message: "Nothing to update" });
+    }
+
+    try {
+        const user = await findUserById(req.user.id);
+        if(!user) {
+            return res.status(404).json({ message: "User not found"});
+        }
+
+        await user.update({ store_name, address });
+        res.json({ id: user.id,
+            store_name: user.store_name,
+            address: user.address
+        });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Server error" });
+    }
+};
+
+module.exports = { register, login, UpdateProfile };

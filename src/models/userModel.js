@@ -13,6 +13,7 @@ const User = sequelize.define("User", {
         allowNull: false, 
         unique: true 
     },
+    address: DataTypes.STRING,
     password: DataTypes.STRING,
     role: { 
         type: DataTypes.STRING, 
