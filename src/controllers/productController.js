@@ -1,4 +1,5 @@
 const { Product } = require("../models/productModel")
+const { User } = require("../models/userModel");
 
 const addProduct = async (req, res) => {
     const { product_name, product_picture, description, price, unit, stock } = req.body || {};
@@ -20,4 +21,21 @@ const addProduct = async (req, res) => {
     }
 };
 
-module.exports = { addProduct };
+
+const getProducts = async (req, res) => {
+    try {
+        const products = await Product.findAll({
+            include: {
+                model: User,
+                as: "wholesaler",
+                attributes: ["id", "name"],  // not the password, never the password
+            },
+        });
+        res.json(products);
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({message: "Server error"});
+    }
+}
+
+module.exports = { addProduct, getProducts };
