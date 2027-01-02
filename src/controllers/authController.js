@@ -97,4 +97,4 @@ const UpdateProfile = async (req, res) => {
     }
 };
 
-// module.exports = { register, login, UpdateProfile };
+module.exports = { register, login, UpdateProfile };
